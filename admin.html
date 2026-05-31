@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Dashboard | Dress Code Hub</title>
+    <meta name="robots" content="noindex,nofollow">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+  </head>
+  <body class="admin-body">
+    <header class="admin-header">
+      <a class="brand" href="/admin">
+        <span class="brand-mark">DCH</span>
+        <span>
+          <strong>Dress Code Hub</strong>
+          <small>Owner dashboard</small>
+        </span>
+      </a>
+      <button class="btn btn-ghost" id="logout" type="button">Logout</button>
+    </header>
+    <main class="admin-shell">
+      <section class="password-panel" id="password-panel" hidden>
+        <form class="dashboard-panel admin-card" id="password-form">
+          <p class="eyebrow">Required</p>
+          <h1>Change password first</h1>
+          <p>The default password must be replaced before managing the store.</p>
+          <div class="form-field">
+            <label for="current-password">Current password</label>
+            <input id="current-password" type="password" required>
+          </div>
+          <div class="form-field">
+            <label for="new-password">New password</label>
+            <input id="new-password" type="password" minlength="10" required>
+          </div>
+          <button class="btn btn-primary" type="submit">Update Password</button>
+        </form>
+      </section>
+
+      <section class="admin-grid" id="dashboard" hidden>
+        <form class="dashboard-panel admin-card" id="product-form">
+          <h1>Products</h1>
+          <input id="product-id" type="hidden">
+          <div class="form-field">
+            <label for="product-name">Product name</label>
+            <input id="product-name" required>
+          </div>
+          <div class="form-field">
+            <label for="product-category">Category</label>
+            <select id="product-category" class="select-box"></select>
+          </div>
+          <div class="form-field">
+            <label for="product-price">Price</label>
+            <input id="product-price" type="number" min="1" required>
+          </div>
+          <div class="form-field">
+            <label for="product-badge">Badge</label>
+            <input id="product-badge" placeholder="New Drop">
+          </div>
+          <div class="form-field">
+            <label for="product-sizes">Sizes</label>
+            <input id="product-sizes" placeholder="S,M,L,XL">
+          </div>
+          <div class="form-field">
+            <label for="product-image">Upload product image</label>
+            <input id="product-image" type="file" accept="image/png,image/jpeg,image/webp">
+          </div>
+          <div class="form-field">
+            <label for="product-desc">Description</label>
+            <textarea id="product-desc" required></textarea>
+          </div>
+          <div class="inline-actions">
+            <button class="btn btn-primary" type="submit">Save Product</button>
+            <button class="btn btn-ghost" id="reset-product" type="button">Clear</button>
+          </div>
+        </form>
+
+        <section class="dashboard-panel admin-card">
+          <h2>Current products</h2>
+          <div class="dashboard-list" id="product-list"></div>
+        </section>
+
+        <form class="dashboard-panel admin-card" id="category-form">
+          <h2>Manage categories</h2>
+          <div class="form-field">
+            <label for="categories">Categories</label>
+            <textarea id="categories" placeholder="One category per line"></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">Update Categories</button>
+        </form>
+
+        <form class="dashboard-panel admin-card" id="homepage-form">
+          <h2>Homepage content</h2>
+          <div class="form-field">
+            <label for="home-headline">Hero headline</label>
+            <input id="home-headline">
+          </div>
+          <div class="form-field">
+            <label for="home-subheadline">Hero subheadline</label>
+            <textarea id="home-subheadline"></textarea>
+          </div>
+          <div class="form-field">
+            <label for="home-image">Hero image URL</label>
+            <input id="home-image">
+          </div>
+          <button class="btn btn-primary" type="submit">Update Homepage</button>
+        </form>
+
+        <section class="dashboard-panel admin-card admin-wide">
+          <h2>Customer inquiries</h2>
+          <div class="inquiry-list" id="inquiry-list"></div>
+        </section>
+      </section>
+      <p class="auth-message" id="admin-message" role="status"></p>
+    </main>
+    <script src="admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Login | Dress Code Hub</title>
+    <meta name="robots" content="noindex,nofollow">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+  </head>
+  <body class="admin-auth-body">
+    <main class="admin-auth">
+      <form class="admin-auth-card" id="login-form">
+        <p class="eyebrow">Dress Code Hub Owner</p>
+        <h1>Admin Login</h1>
+        <p>Only manually created admin accounts can access the dashboard.</p>
+        <div class="form-field">
+          <label for="username">Username</label>
+          <input id="username" autocomplete="username" required value="dresscodehubadmin">
+        </div>
+        <div class="form-field">
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" required placeholder="Change on first login">
+        </div>
+        <button class="btn btn-primary" type="submit">Login</button>
+        <p class="auth-message" id="auth-message" role="status"></p>
+      </form>
+    </main>
+    <script src="admin-login.js"></script>
+  </body>
+</html>
